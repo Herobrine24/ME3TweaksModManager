@@ -3323,7 +3323,7 @@
     <system:String x:Key="string_dialog_nexusLoginRequiredForInstallGroupDownload">Der ME3Tweaks Mod Manager muss mit deinem NexusMods-Konto verknüpft sein, damit du Mods herunterladen kannst. Melde dich über den Mod Manager bei NexusMods an und versuche es dann erneut.</system:String>
     <system:String x:Key="string_interp_installGroupDownloadPremium">{0} Dateien werden von NexusMods heruntergeladen und automatisch in deine Mod-Bibliothek importiert.</system:String>
     <!-- 0={number of files} -->
-    <system:String x:Key="string_interp_installGroupDownloadNonPremium">{0} Dateien werden dem Download Manager hinzugefügt. Für den direkten Download über den Mod Manager ist ein NexusMods-Premium-Abo erforderlich. Klicke daher bei jeder Datei auf "Download" und anschließend auf der NexusMods-Seite auf "Mod Manager Download". Die jeweilige Datei wird daraufhin automatisch heruntergeladen und importiert.</system:String>
+    <system:String x:Key="string_interp_installGroupDownloadNonPremium">{0} Dateien werden dem Download Manager hinzugefügt. Für den direkten Download über den Mod Manager ist ein NexusMods-Premium-Abo erforderlich. Klicke daher bei jeder Datei auf „Download“ und anschließend auf der NexusMods-Seite auf „Mod Manager Download“. Die jeweilige Datei wird daraufhin automatisch heruntergeladen und importiert.</system:String>
     <!-- 0={number of files} -->
     <system:String x:Key="string_interp_installGroupFilesAlreadyDownloading">{0} Dateien befinden sich bereits im Download Manager.</system:String>
     <!-- 0={number of files} -->
@@ -3333,8 +3333,8 @@
     <!-- 0={number of texture mods} -->
     <system:String x:Key="string_interp_andXMore">...und {0} weitere</system:String>
     <!-- 0={number of items not shown} -->
-    <system:String x:Key="string_waitingForYouToStartDownload">Klicke auf "Download", um den Download dieser Datei von NexusMods zu starten.</system:String>
-    <system:String x:Key="string_tooltip_startDownloadOnNexusMods">Öffnet die NexusMods-Seite für diese Datei. Klicke auf der Seite auf "Mod Manager Download", um sie mithilfe des Mod Managers herunterzuladen.</system:String>
+    <system:String x:Key="string_waitingForYouToStartDownload">Klicke auf „Download“, um den Download dieser Datei von NexusMods zu starten.</system:String>
+    <system:String x:Key="string_tooltip_startDownloadOnNexusMods">Öffnet die NexusMods-Seite für diese Datei. Klicke auf der Seite auf „Mod Manager Download“, um sie mithilfe des Mod Managers herunterzuladen.</system:String>
     <system:String x:Key="string_tooltip_cancelDownload">Diesen Download abbrechen</system:String>
     <system:String x:Key="string_canceling">Abbrechen...</system:String>
     <system:String x:Key="string_cancelAllDownloads">Alle abbrechen</system:String>
