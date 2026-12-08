@@ -921,6 +921,8 @@
     <!-- 0={Message prefix string} 1={Object property name} 2={integer} 3={Full object path of referenced object} 4={Object type name, like 'SFXDamageType'} 5={Referenced object property name} -->
     <system:String x:Key="string_interp_nested_warningWrongObjectPropertyTypingWrongMessage">{0} [Verschachtelte Eigenschaft] referenziert Eintrag {1} {2}, doch dieser scheint den falschen Typ zu haben. Eigenschaftstyp erwartet eine Instanz eines Objekts der Klasse (oder Unterklasse) von {3}, doch der Referenzierte ist {4}</system:String>
     <!-- 0={Message prefix string} 1={integer} 2={Full object path string} 3={Object type name, like 'SFXDamageType'} 4={Object type name, like 'SFXDamageType'} -->
+    <system:String x:Key="string_interp_warningWrongBinaryReferenceTyping">{0} Binärverweis {1} verweist auf den Eintrag {2} {3}, weist jedoch anscheinend den falschen Typ auf. Es sollte sich um eine Instanz eines Objekts der Klasse (oder Unterklasse) {4} handeln, das referenzierte Element ist jedoch vom Typ {5}</system:String>
+    <!-- 0={Message prefix string} 1={Binary field path} 2={integer} 3={Full object path string} 4={Accepted object type name} 5={Referenced object type name} -->
     <system:String x:Key="string_interp_warningDelegatePropertyIsOutsideOfExportTable">{0} DelegateProperty {1} ist außerhalb der Exporttabelle</system:String>
     <!-- 0={Message prefix string} 1={Property name string} -->
     <system:String x:Key="string_interp_fatalExportCircularReference">{0}, Export {1} hat eine Kreisreferenz auf sich selbst als Link. Das Spiel und die Werkzeuge können damit nicht umgehen</system:String>
@@ -1835,6 +1837,8 @@
     <system:String x:Key="string_interp_errorReadingArchiveModdesc">Beim Lesen von moddesc.ini aus dieser Archivdatei ist ein Fehler aufgetreten: {0}</system:String>
     <!-- 0=Error message -->
     <system:String x:Key="string_interp_validation_modparsing_cannotLoadBuildTooOld">Diese Mod kann nur von Mod Manager Versionen ab build {0} geladen werden. Die aktuelle Version ist {1}.</system:String>
+    <system:String x:Key="string_interp_reimportArchiveAfterUpdating">Nach dem Update des Mod Managers importiere dieses Archiv von:\n{0}</system:String>
+    <system:String x:Key="string_couldNotRetainArchiveAfterUpdating">Der Mod Manager konnte das Archiv nach dem Update nicht zum Import speichern.</system:String>
     <!-- 0=minBuild 1=App.BuildNumber -->
     <system:String x:Key="string_interp_validation_modparsing_missingModInfoGameDescriptor">{0} gibt keinen ModInfo game Deskriptor an, welcher jedoch ab ModDesc Version 6 benötigt wird.</system:String>
     <!-- 0=ModName -->
@@ -2776,7 +2780,7 @@
     <system:String x:Key="string_dialog_cannotDownloadDeletedFile">Datei kann nicht heruntergeladen werden: von NexusMods gelöscht</system:String>
     <system:String x:Key="string_interp_errorDownloadingModX">Fehler beim Herunterladen der Mod: {0}</system:String>
     <!-- 0={Error message} -->
-    <system:String xml:space="preserve" x:Key="string_interp_dialog_modNotForThisModManager">Diese Mod ist für „{0}“, was vom ME3Tweaks Mod Manager nicht unterstützt wird. Wahrscheinlich hast du erwartet, dass ein anderer Mod Manager verwendet wird, aber aufgrund des Designs, wie Anwendungen das nxm://-Protokoll verwenden, wird möglicherweise die falsche Anwendung geöffnet.\n\nÖffne den Mod Manager, den du für diesen Mod-Download verwenden möchtest und er sollte sich selbst als Download-Manager für nxm://-Links registrieren. Sobald er geöffnet ist, versuche deinen Download erneut.</system:String>
+    <system:String xml:space="preserve" x:Key="string_interp_dialog_modNotForThisModManager">Diese Mod ist für „{0}“, was vom ME3Tweaks Mod Manager nicht unterstützt wird. Wahrscheinlich hast du erwartet, dass ein anderer Mod Manager verwendet wird, aber aufgrund des Designs, wie Anwendungen das nxm://-Protokoll verwenden, wird möglicherweise die falsche Anwendung geöffnet.\n\nÖffne den Mod Manager, den du für diesen Mod-Download verwenden möchtest und er sollte sich selbst als Download Manager für nxm://-Links registrieren. Sobald er geöffnet ist, versuche deinen Download erneut.</system:String>
     <!-- 0={domain, like 'masseffect'} -->
     <system:String x:Key="string_interp_startingDownloadAttemptX">Download wird gestartet (Versuch Nr. {0})</system:String>
     <!-- 0={i+1} -->
@@ -2983,11 +2987,14 @@
     <system:String x:Key="string_subtitles">Untertitel</system:String>
     <system:String x:Key="string_size">Größe:</system:String>
     <system:String x:Key="string_customOptions">Benutzerdefinierte Optionen</system:String>
+    <system:String x:Key="string_asiModOptions">ASI-Mod-Optionen</system:String>
     <system:String x:Key="string_automaticallyResumeLastSave">Letzten Spielstand automatisch fortsetzen</system:String>
+    <system:String x:Key="string_bootToMultiplayerMenu">Direkt ins Multiplayer-Menü laden</system:String>
     <system:String x:Key="string_launchParametersSetName">Name des Startparametersatzes:</system:String>
     <system:String x:Key="string_customArguments">Benutzerdefinierte Argumente:</system:String>
     <system:String x:Key="string_startGameCustom">Spiel Starten (Benutzerdefiniert)</system:String>
     <system:String x:Key="string_tooltip_autoResume">Weist das Spiel an, automatisch zu versuchen, den zuletzt gespeicherten Spielstand fortzusetzen</system:String>
+    <system:String x:Key="string_tooltip_bootToMultiplayerMenu">Weist das Spiel an, automatisch in das Multiplayer-Menü zu laden und dabei den Titelbildschirm zu überspringen.</system:String>
     <system:String x:Key="string_noForceFeedback">Kein Force-Feedback</system:String>
     <system:String x:Key="string_tooltip_disablesControllerVibration">Schaltet die Controllervibration aus</system:String>
     <system:String x:Key="string_enableProcessMinidumps">Prozessminidumps aktivieren</system:String>
@@ -3028,7 +3035,7 @@
     <system:String x:Key="string_interp_addSquadmateOutfitMergeX">Squadmate-Outfit-Merge hinzufügen: {0}</system:String>
     <!-- 0={Henchman name (James, Javik, etc)} -->
     <system:String x:Key="string_interp_addModSettingsMenuStub">Mod-Einstellungsmenü-Stummel hinzufügen</system:String>
-    <system:String x:Key="string_selectDLCMod">DLC Mod auswählen</system:String>
+    <system:String x:Key="string_selectDLCMod">DLC-Mod auswählen</system:String>
     <system:String x:Key="string_selectADLCFolderToAddAStartupFileTo">Wähle einen DLC-Ordner aus, dem eine Startdatei hinzugefügt werden soll.</system:String>
     <system:String x:Key="string_selectAnOperation">Wähle einen Vorgang aus</system:String>
     <system:String x:Key="string_addingModSettingsMenuData">Mod-Einstellungsmenüdaten werden hinzugefügt...</system:String>
@@ -3181,7 +3188,7 @@
     <system:String x:Key="string_importQueued">Import in Warteschlange</system:String>
     <system:String x:Key="string_importingMods">Mods werden Importiert</system:String>
     <system:String x:Key="string_importComplete">Import abgeschlossen</system:String>
-    <system:String x:Key="string_dlmgr_subTempCache">Downloads werden beim Schließen des Mod-Managers automatisch gelöscht. Bereits importierte Mods bleiben davon unberührt. Dies kann in den Einstellung geändert werden.</system:String>
+    <system:String x:Key="string_dlmgr_subTempCache">Downloads werden beim Schließen des Mod Managers automatisch gelöscht. Bereits importierte Mods bleiben davon unberührt. Dies kann in den Einstellung geändert werden.</system:String>
     <system:String xml:space="preserve" x:Key="string_dlmgr_subPermCache">Heruntergeladene Dateien werden am folgenden Speicherort gespeichert, der in den Einstellungen geändert werden kann:\n{0}</system:String>
     <!-- 0={Folder path} -->
     <system:String x:Key="string_failedDownloads">Fehlgeschlagene Downloads</system:String>
@@ -3208,6 +3215,7 @@
     
     <!-- Log Viewer -->
     <system:String x:Key="string_title_logViewer">ME3Tweaks Mod Manager Protokollanzeige</system:String>
+    <system:String x:Key="string_title_modMaker">ME3Tweaks ModMaker</system:String>
 
     <!-- Text Shortening Toggle -->
     <system:String x:Key="string_showLess">Weniger zeigen</system:String>
@@ -3302,6 +3310,69 @@
     <!-- M3 Supported OS -->
     <system:String x:Key="string_interp_nameOrNewer">{0} oder neuer</system:String>
     <!-- 0={[OS version like Windows 11 24H2] or newer} -->
+
+    <!-- Download missing install group mods -->
+    <system:String x:Key="string_downloadMissingMods">Fehlende Mods herunterladen</system:String>
+    <system:String x:Key="string_tooltip_downloadMissingMods">Lädt Mods, die zu dieser Installationsgruppe gehören, aber noch nicht in deiner Mod-Bibliothek vorhanden sind, von NexusMods herunter und importiert sie in die Bibliothek.</system:String>
+    <system:String x:Key="string_dialog_nexusLoginRequiredForInstallGroupDownload">Der ME3Tweaks Mod Manager muss mit deinem NexusMods-Konto verknüpft sein, damit du Mods herunterladen kannst. Melde dich über den Mod Manager bei NexusMods an und versuche es dann erneut.</system:String>
+    <system:String x:Key="string_interp_installGroupDownloadPremium">{0} Dateien werden von NexusMods heruntergeladen und automatisch in deine Mod-Bibliothek importiert.</system:String>
+    <!-- 0={number of files} -->
+    <system:String x:Key="string_interp_installGroupDownloadNonPremium">{0} Dateien werden dem Download Manager hinzugefügt. Für den direkten Download über den Mod Manager ist ein NexusMods-Premium-Abo erforderlich. Klicke daher bei jeder Datei auf "Download" und anschließend auf der NexusMods-Seite auf "Mod Manager Download". Die jeweilige Datei wird daraufhin automatisch heruntergeladen und importiert.</system:String>
+    <!-- 0={number of files} -->
+    <system:String x:Key="string_interp_installGroupFilesAlreadyDownloading">{0} Dateien befinden sich bereits im Download Manager.</system:String>
+    <!-- 0={number of files} -->
+    <system:String x:Key="string_interp_installGroupModsWithoutDownloadSource">Die folgenden Mods können nicht automatisch heruntergeladen werden, da ihr Download-Speicherort nicht bekannt ist. Du musst sie selbst herunterladen und importieren:&#10;{0}</system:String>
+    <!-- 0={list of mod names, one per line} -->
+    <system:String x:Key="string_interp_installGroupTextureModsMustBeDownloadedManually">{0} Textur-Mods in dieser Installationsgruppe müssen manuell heruntergeladen und importiert werden.</system:String>
+    <!-- 0={number of texture mods} -->
+    <system:String x:Key="string_interp_andXMore">...und {0} weitere</system:String>
+    <!-- 0={number of items not shown} -->
+    <system:String x:Key="string_waitingForYouToStartDownload">Klicke auf "Download", um den Download dieser Datei von NexusMods zu starten.</system:String>
+    <system:String x:Key="string_tooltip_startDownloadOnNexusMods">Öffnet die NexusMods-Seite für diese Datei. Klicke auf der Seite auf "Mod Manager Download", um sie mithilfe des Mod Managers herunterzuladen.</system:String>
+    <system:String x:Key="string_tooltip_cancelDownload">Diesen Download abbrechen</system:String>
+    <system:String x:Key="string_canceling">Abbrechen...</system:String>
+    <system:String x:Key="string_cancelAllDownloads">Alle abbrechen</system:String>
+    <system:String x:Key="string_tooltip_cancelAllDownloads">Bricht alle Downloads und Importe ab, bei denen die Mod-Extraktion noch nicht begonnen hat.</system:String>
+    <system:String x:Key="string_dialog_cancelAllDownloads">Alle Downloads abbrechen? Mods, die bereits in deine Mod-Bibliothek entpackt werden, werden weiterhin importiert, bis der Vorgang abgeschlossen ist.</system:String>
+    <system:String x:Key="string_openModPage">Mod-Seite öffnen</system:String>
+    <system:String x:Key="string_tooltip_openModPageForFailedDownload">Öffnet die NexusMods-Seite für diese Datei, damit du sie selbst herunterladen kannst.</system:String>
+
+    <!-- Installation Information: Linker Patches -->
+    <system:String x:Key="string_linkerPatches">Linker-Patches</system:String>
+    <!-- Tab header. Linker patches replace objects in the game with patched versions provided by DLC mods -->
+    <system:String x:Key="string_tooltip_linkerPatchesTab">Game objects that installed DLC mods replace through linker patches</system:String> ???
+    <system:String x:Key="string_noLinkerPatchesAreInstalled">Es sind keine Linker-Patches installiert.</system:String>
+    <system:String x:Key="string_linkerPatchesOutOfDate">Die Linker-Patches sind im Hinblick auf die installierten DLCs veraltet.</system:String>
+    <system:String x:Key="string_rebuild">Neuaufbauen</system:String>
+    <!-- Button text, rebuilds the linker patches -->
+    <system:String x:Key="string_tooltip_rebuildLinkerPatches">Schließt dieses Fenster und erstellt die Linker-Patches der installierten DLC-Mods neu.</system:String>
+    <system:String x:Key="string_interp_linkerPatch_overrides">Überschreibungen: {0}</system:String>
+    <!-- 0={mod name} - There may be more than one mod name, separated by commas -->
+    <system:String x:Key="string_interp_linkerPatch_patchPackage">Patch-Paket: {0}</system:String>
+    <!-- 0={package filename} -->
+    <system:String x:Key="string_mergingLinkerPatches">Zusammenführen von Linker-Patches</system:String>
+    <system:String x:Key="string_mergedLinkerPatches">Zusammengeführte Linker-Patches</system:String>
+    <system:String x:Key="string_linkerPatchMergeFailed">Linker-Patch-Zusammenführung fehlgeschlagen</system:String>
+    <system:String xml:space="preserve" x:Key="string_interp_dialog_linkerPatchMergeFailed">Da die Linker-Patches nicht erstellt werden konnten, wurden alle Linker-Patches aus dem Spiel entfernt. Mods, die Linker-Patches verwenden, funktionieren erst dann korrekt, wenn dieses Problem behoben ist.\n\n{0}</system:String>
+    <!-- 0={Error message} -->
+
+    <!-- Discord joins -->
+    <system:String x:Key="string_interp_preparingForDiscordJoin">Preparing {0} for a Discord join</system:String>
+    <!-- 0={Game name} - Shown while Mod Manager gets the game ready to join a friend's lobby from Discord -->
+    <system:String x:Key="string_interp_preparedForDiscordJoin">Prepared {0} for a Discord join</system:String>
+    <!-- 0={Game name} -->
+
+    <!-- Join links -->
+    <system:String x:Key="string_title_joinMultiplayerLobby">Join multiplayer lobby</system:String>
+    <system:String xml:space="preserve" x:Key="string_interp_dialog_joinMultiplayerLobby">Join the {0} lobby with invite code {1}?\n\nMatchmaking server: {2}\n\nIf you are already in a lobby or match, you will leave it. Only open join links from people you trust.</system:String>
+    <!-- 0={Game name}, 1={Invite code, e.g. ABCDE-FGHIJ}, 2={Matchmaking server URL} - Shown when a join link someone shared is opened -->
+    <system:String x:Key="string_interp_joiningMultiplayerLobby">Joining {0} lobby {1}</system:String>
+    <!-- 0={Game name}, 1={Invite code} - Shown while Mod Manager starts the game (if needed) and hands it the invite code -->
+    <system:String x:Key="string_interp_joinedMultiplayerLobby">Sent invite code {1} to {0}</system:String>
+    <!-- 0={Game name}, 1={Invite code} - The game finishes the join once its multiplayer menu is open -->
+    <system:String x:Key="string_interp_couldNotJoinMultiplayerLobby">Could not send invite code {1} to {0}</system:String>
+    <!-- 0={Game name}, 1={Invite code} -->
+    <system:String x:Key="string_dialog_invalidJoinLink">This join link is not valid. Ask for a new one, or enter the invite code in the game.</system:String>
 
 
 </ResourceDictionary>
