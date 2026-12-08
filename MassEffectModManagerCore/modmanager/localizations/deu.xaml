@@ -720,7 +720,9 @@
     <system:String x:Key="string_modRequiresAMDProcessor">Diese Mod kann nur auf einem System mit einem AMD-Prozessor installiert werden.</system:String>
     <system:String x:Key="string_oodleNotFound">Die Komprimierungsbibliothek zum Öffnen und Speichern von Legendary Edition-Packages konnte nicht gefunden werden.</system:String>
     <system:String x:Key="string_ensureGameIsValidDiscord">Stell sicher, dass das Spiel ordnungsgemäß installiert und einmal ausgeführt wurde. Wenn weiterhin Probleme bestehen, besuche bitte den ME3Tweaks Discord.</system:String>
-    <system:String x:Key="string_trackingMergemodChanges">Protokolliere MergeMod änderungen</system:String>
+    <system:String x:Key="string_trackingMergemodChanges">Protokolliere MergeMod Änderungen</system:String>
+    <!-- M3 is inventorying files for changes, hence 'tracking' them -->
+    <system:String x:Key="string_trackingBasegameChanges">Protokolliere Basisspiel Änderungen</system:String>
     <!-- M3 is inventorying files for changes, hence 'tracking' them -->
     <system:String x:Key="string_tooltip_optionNotApplicable">Aufgrund der vom Mod-Entwickler festgelegten Bedingungen ist diese Option aufgrund der aktuellen Konfiguration des Spiels nicht anwendbar</system:String>
     <system:String x:Key="string_tooltip_optionForceApplied">Aufgrund der vom Mod-Entwickler festgelegten Bedingungen ist diese Option aufgrund der aktuellen Konfiguration des Spiels angewendet worden</system:String>
@@ -959,6 +961,10 @@
     <!-- 0={Message prefix string} 1={Exception message} -->
     <system:String x:Key="string_interp_warningImportLinkOutideOfTables">{0}, Import {1} hat einen ungültigen Link-Wert, der außerhalb der Import-/Exporttabelle ist: {2}</system:String>
     <!-- 0={Relative filepath} 1={integer} 2={integer} -->
+    <system:String x:Key="string_interp_XDoesNotSupportGameY">{0} unterstützt das Spiel {1} ​​nicht</system:String>
+    <!-- 0={Object name (e.g. ConfigAssetBundle)} 1={game name (ME1,ME2, etc)} -->
+    <system:String x:Key="string_interp_invalidNameIndexonNameProperty">{0} Ungültiger Namenstabellenindex für den Wert NameProperty der Eigenschaft {1}</system:String>
+    <!-- 0={Message prefix string} 1={Property name string} -->
     <system:String xml:space="preserve" x:Key="string_interp_dialog_dlcFolderNotInTPMI">Die folgenden Mods beinhalten DLC-Ordner, die dem Drittanbieter Modindentifikationsdienst unbekannt sind. Wenn du diese Mod jetzt veröffentlichen willst, solltest du Telemetrie für diese Mod einsenden, damit sie von verschiedenen Werkzeugen wie Mod Manager Diagnostiken identifiziert werden kann und in der DLC-Mod Datenbank enthalten ist.\n\n{0}\n\nMods werden erst in die Datenbank aufgenommen, wenn sie eine öffentliche NexusMods-Seite haben.</system:String>
     <!-- 0={List of mod names} -->
     <system:String x:Key="string_interp_gamenameValidationTarget">{0} Überprüfungsziel</system:String>
